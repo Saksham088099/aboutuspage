@@ -1,0 +1,1007 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #050505;
+  --bg2: #0d0d0d;
+
+  --gold: #d4af37;
+  --gold-light: #f5d97b;
+
+  --text: rgba(255, 255, 255, 0.72);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  overflow-x: hidden;
+  font-family: "Montserrat", sans-serif;
+  position: relative;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(212, 175, 55, 0.08),
+      transparent 30%),
+
+    radial-gradient(circle at bottom right,
+      rgba(212, 175, 55, 0.05),
+      transparent 35%),
+
+    linear-gradient(
+      180deg,
+      #050505 0%,
+      #0a0a0a 50%,
+      #050505 100%
+    );
+
+  z-index: -5;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px
+    );
+
+  background-size: 60px 60px;
+
+  pointer-events: none;
+  z-index: -4;
+}
+
+/* =========================================
+   CURSOR GLOW
+========================================= */
+
+.cursor-glow {
+  position: fixed;
+
+  width: 240px;
+  height: 240px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(212, 175, 55, 0.10),
+      transparent 70%
+    );
+
+  pointer-events: none;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 9999;
+
+  mix-blend-mode: screen;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+  width: 100%;
+  padding: 0 8% 6rem;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.desc-container {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   ORBIT SYSTEM
+========================================= */
+
+.orbit-system {
+  position: relative;
+
+  width: 700px;
+  height: 700px;
+}
+
+/* =========================================
+   ONLY THIS ROTATES
+========================================= */
+
+.orbit-rotation {
+  position: absolute;
+  inset: 0;
+
+  animation: rotateOrbit 24s linear infinite;
+}
+
+/* =========================================
+   CENTER CORE
+========================================= */
+
+.center-core {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 16px;
+  height: 16px;
+
+  border-radius: 50%;
+
+  background: #d4af37;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow:
+    0 0 15px rgba(212, 175, 55, 0.7),
+    0 0 45px rgba(212, 175, 55, 0.3);
+
+  z-index: 50;
+}
+
+/* =========================================
+   RINGS
+========================================= */
+
+.ring {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  border-radius: 50%;
+
+  border:
+    1px solid rgba(212, 175, 55, 0.12);
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.ring1 {
+  width: 320px;
+  height: 320px;
+}
+
+.ring2 {
+  width: 470px;
+  height: 470px;
+}
+
+.ring3 {
+  width: 620px;
+  height: 620px;
+}
+
+/* =========================================
+   ORBIT LINES
+========================================= */
+
+.orbit-line {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 220px;
+  height: 1px;
+
+  transform-origin: left center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0.5),
+      transparent
+    );
+}
+
+.line1 {
+  transform: rotate(15deg);
+}
+
+.line2 {
+  transform: rotate(105deg);
+}
+
+.line3 {
+  transform: rotate(195deg);
+}
+
+.line4 {
+  transform: rotate(285deg);
+}
+
+/* =========================================
+   FIXED CARDS
+========================================= */
+
+.box {
+  position: absolute;
+
+  width: 220px;
+
+  padding: 2rem 1rem;
+
+  border-radius: 32px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.01)
+    );
+
+  border:
+    1px solid rgba(212, 175, 55, 0.14);
+
+  backdrop-filter: blur(20px);
+
+  text-align: center;
+
+  overflow: hidden;
+
+  z-index: 20;
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* ONLY GLOW */
+
+.box:hover {
+  border-color:
+    rgba(212, 175, 55, 0.35);
+
+  box-shadow:
+    0 0 20px rgba(212, 175, 55, 0.08),
+    0 0 45px rgba(212, 175, 55, 0.03);
+}
+
+/* =========================================
+   CARD POSITIONS
+========================================= */
+
+.box1 {
+  top: 50%;
+  right: 70px;
+
+  transform: translateY(-50%);
+}
+
+.box2 {
+  top: 50%;
+  left: 70px;
+
+  transform: translateY(-50%);
+}
+
+.box3 {
+  bottom: 40px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+.box4 {
+  top: 40px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+/* =========================================
+   TEXT
+========================================= */
+
+.number {
+  font-size: 4.5rem;
+
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+
+  line-height: 1;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fff7d0,
+      #f5d97b,
+      #d4af37
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text {
+  margin-top: 1rem;
+
+  font-size: 1rem;
+
+  letter-spacing: 6px;
+
+  color:
+    rgba(255, 255, 255, 0.6);
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+.particle {
+  position: absolute;
+
+  border-radius: 50%;
+
+  background:
+    rgba(212, 175, 55, 0.35);
+
+  animation:
+    floatParticle 7s ease-in-out infinite;
+}
+
+.p1 {
+  width: 6px;
+  height: 6px;
+
+  top: 18%;
+  left: 20%;
+}
+
+.p2 {
+  width: 4px;
+  height: 4px;
+
+  top: 28%;
+  right: 22%;
+}
+
+.p3 {
+  width: 5px;
+  height: 5px;
+
+  bottom: 18%;
+  left: 30%;
+}
+
+.p4 {
+  width: 3px;
+  height: 3px;
+
+  bottom: 22%;
+  right: 20%;
+}
+
+.p5 {
+  width: 7px;
+  height: 7px;
+
+  top: 50%;
+  left: 12%;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes rotateOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-18px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:900px) {
+  .orbit-system {
+    width: 520px;
+    height: 520px;
+  }
+
+  .ring1 {
+    width: 240px;
+    height: 240px;
+  }
+
+  .ring2 {
+    width: 360px;
+    height: 360px;
+  }
+
+  .ring3 {
+    width: 500px;
+    height: 500px;
+  }
+
+  .box {
+    width: 170px;
+    padding: 1.5rem 1rem;
+  }
+
+  .number {
+    font-size: 3.2rem;
+  }
+}
+
+@media(max-width:700px) {
+  .desc-container {
+    height: auto;
+    padding: 5rem 0;
+  }
+
+  .orbit-system {
+    width: 100%;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .orbit-rotation,
+  .center-core {
+    display: none;
+  }
+
+  .box {
+    position: relative;
+
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    transform: none !important;
+
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.writeup-container {
+  max-width: 1200px;
+  margin: auto;
+  margin-bottom: 9rem;
+}
+
+.tagline {
+  font-size: 6rem;
+
+  text-align: center;
+
+  margin-bottom: 4rem;
+
+  line-height: 1;
+
+  font-family: "Exo 2", sans-serif;
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fff8dc,
+      #d4af37 60%,
+      #8f6b15
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.writeup {
+  font-size: 1.15rem;
+  line-height: 2.2;
+  color: var(--text);
+  margin-bottom: 2.2rem;
+}
+
+/* =========================================
+   TITLES
+========================================= */
+
+.title {
+  font-size: 3.5rem;
+
+  text-align: center;
+
+  margin-bottom: 4rem;
+
+  font-family: "Rajdhani", sans-serif;
+
+  position: relative;
+}
+
+.title::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -18px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 120px;
+  height: 4px;
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--gold),
+      transparent
+    );
+}
+
+/* =========================================
+   LISTS
+========================================= */
+
+.core-comm-container,
+.graphics-container,
+.video-container,
+.website-container {
+  margin-bottom: 8rem;
+}
+
+.list {
+  list-style: none;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+
+  gap: 1.6rem;
+}
+
+.list li {
+  padding: 1.3rem;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  border: 1px solid rgba(212, 175, 55, 0.12);
+
+  backdrop-filter: blur(20px);
+
+  text-align: center;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  font-weight: 600;
+
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.list li:hover {
+  border-color:
+    rgba(212, 175, 55, 0.3);
+
+  box-shadow:
+    0 0 18px rgba(212, 175, 55, 0.08);
+}
+
+/* WEBSITE */
+
+.website-list {
+  grid-template-columns: repeat(3, 1fr);
+
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* STUDENTS */
+
+.students-list {
+  display: grid;
+
+  grid-template-columns: repeat(6, 1fr);
+
+  gap: 1.6rem;
+
+  max-width: 1100px;
+
+  margin: auto;
+}
+
+.students-list li:nth-child(1) {
+  grid-column: 1 / 3;
+}
+
+.students-list li:nth-child(2) {
+  grid-column: 3 / 5;
+}
+
+.students-list li:nth-child(3) {
+  grid-column: 5 / 7;
+}
+
+.students-list li:nth-child(4) {
+  grid-column: 2 / 4;
+}
+
+.students-list li:nth-child(5) {
+  grid-column: 4 / 6;
+}
+
+/* TEACHERS */
+
+.teachers-list {
+  display: grid;
+
+  grid-template-columns: repeat(8, 1fr);
+
+  gap: 1.6rem;
+
+  max-width: 1300px;
+
+  margin: auto;
+}
+
+.teachers-list li:nth-child(1) {
+  grid-column: 1 / 3;
+}
+
+.teachers-list li:nth-child(2) {
+  grid-column: 3 / 5;
+}
+
+.teachers-list li:nth-child(3) {
+  grid-column: 5 / 7;
+}
+
+.teachers-list li:nth-child(4) {
+  grid-column: 7 / 9;
+}
+
+.teachers-list li:nth-child(5) {
+  grid-column: 2 / 4;
+}
+
+.teachers-list li:nth-child(6) {
+  grid-column: 4 / 6;
+}
+
+.teachers-list li:nth-child(7) {
+  grid-column: 6 / 8;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footerislast {
+  padding: 5rem 8%;
+
+  border-top:
+    1px solid rgba(212, 175, 55, 0.1);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.98),
+      rgba(5, 5, 5, 1)
+    );
+}
+
+.primary {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 4rem;
+
+  flex-wrap: wrap;
+}
+
+.h3element {
+  font-size: 2.4rem;
+
+  margin-bottom: 2rem;
+
+  font-family: "Rajdhani", sans-serif;
+}
+
+.ulelement {
+  list-style: none;
+}
+
+.lielement {
+  margin-bottom: 1.4rem;
+}
+
+.aelement {
+  text-decoration: none;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  transition: 0.3s ease;
+}
+
+.aelement:hover {
+  color: var(--gold-light);
+}
+
+.footer-detail {
+  margin-left: 0.8rem;
+}
+
+.fa-solid,
+.fa-brands {
+  color: var(--gold);
+}
+
+.map iframe {
+  width: 100%;
+  max-width: 520px;
+
+  border-radius: 24px;
+
+  border:
+    1px solid rgba(212, 175, 55, 0.12);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(
+      180deg,
+      #f5d97b,
+      #d4af37
+    );
+
+  border-radius: 100px;
+}
+
+/* =========================================
+/* =========================================
+   ADDITION: FAST HIGH-SPEED TERMINAL SCRAMBLE (GLITCH FIXED)
+========================================= */
+
+.scramble-item {
+  cursor: pointer;
+  /* Monospace prevents elements from shifting width dynamically while scrambling */
+  font-family: 'Courier New', Courier, monospace !important; 
+  /* Slightly scaled down font size guarantees names like Mrs. Sharmilee Acharyya fit without clipping */
+  font-size: 0.95rem !important;
+  white-space: nowrap; /* Prevents long names from awkwardly snapping to a second line */
+  overflow: visible !important; /* Ensures the cursor block doesn't get hidden */
+  transition: all 0.3s ease;
+}
+
+.scramble-prompt {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+/* Blinking hacker block cursor on text trail */
+.scramble-item:hover .scramble-text::after {
+  content: '█';
+  margin-left: 4px;
+  color: var(--gold-light);
+  animation: terminalCaret 0.5s infinite;
+}
+
+@keyframes terminalCaret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width:1000px) {
+  .orbit-system {
+    width: 420px;
+    height: 420px;
+  }
+
+  .ring1 {
+    width: 220px;
+    height: 220px;
+  }
+
+  .ring2 {
+    width: 320px;
+    height: 320px;
+  }
+
+  .ring3 {
+    width: 420px;
+    height: 420px;
+  }
+
+  .box {
+    width: 145px;
+  }
+
+  .box1 {
+    transform:
+      translate(-50%, -50%)
+      translateX(145px);
+  }
+
+  .box2 {
+    transform:
+      translate(-50%, -50%)
+      translateY(145px);
+  }
+
+  .box3 {
+    transform:
+      translate(-50%, -50%)
+      translateX(-145px);
+  }
+
+  .box4 {
+    transform:
+      translate(-50%, -50%)
+      translateY(-145px);
+  }
+}
+
+@media (max-width:700px) {
+  main {
+    padding: 0 5% 4rem;
+  }
+
+  .desc-container {
+    height: auto;
+    padding: 5rem 0;
+  }
+
+  .orbit-system {
+    width: 100%;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .orbit-rotation,
+  .center-core {
+    display: none;
+  }
+
+  .box {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+
+    transform: none !important;
+  }
+
+  .website-list,
+  .students-list,
+  .teachers-list,
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .students-list li,
+  .teachers-list li {
+    grid-column: auto !important;
+  }
+
+  .tagline {
+    font-size: 3rem;
+  }
+
+  .title {
+    font-size: 2.3rem;
+  }
+
+  .number {
+    font-size: 3rem;
+  }
+
+  .writeup {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .primary {
+    flex-direction: column;
+  }
+
+  .map iframe {
+    height: 260px;
+  }
+
+  
+}
